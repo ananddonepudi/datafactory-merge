@@ -1,0 +1,36 @@
+{
+	"name": "DS_Employees_Json",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureDL_linked",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Json",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": "employees2.json",
+				"folderPath": "raw",
+				"fileSystem": "data"
+			}
+		},
+		"schema": {
+			"type": "object",
+			"properties": {
+				"EmployeeID": {
+					"type": "integer"
+				},
+				"EmployeeName": {
+					"type": "string"
+				},
+				"Department": {
+					"type": "string"
+				},
+				"Salary": {
+					"type": "integer"
+				}
+			}
+		}
+	}
+}
