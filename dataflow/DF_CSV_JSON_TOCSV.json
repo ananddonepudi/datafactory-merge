@@ -58,7 +58,7 @@
 				"     allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     ignoreNoFilesFound: false,",
-				"     documentForm: 'documentPerLine') ~> JSONSource",
+				"     documentForm: 'singleDocument') ~> JSONSource",
 				"CSVSource select(mapColumn(",
 				"          EmployeeID,",
 				"          EmployeeName,",
