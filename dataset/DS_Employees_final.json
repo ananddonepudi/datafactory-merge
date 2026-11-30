@@ -1,5 +1,5 @@
 {
-	"name": "DelimitedText1",
+	"name": "DS_Employees_final",
 	"properties": {
 		"linkedServiceName": {
 			"referenceName": "AzureDL_linked",
