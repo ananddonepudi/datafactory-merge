@@ -19,14 +19,32 @@
 					"name": "JSONSource"
 				}
 			],
-			"sinks": [],
-			"transformations": [],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "DS_Employees_final",
+						"type": "DatasetReference"
+					},
+					"name": "CSVDestination"
+				}
+			],
+			"transformations": [
+				{
+					"name": "CSVSelect"
+				},
+				{
+					"name": "JSONSelect"
+				},
+				{
+					"name": "UnionEmployees"
+				}
+			],
 			"scriptLines": [
 				"source(output(",
-				"          EmployeeID as string,",
+				"          EmployeeID as integer,",
 				"          EmployeeName as string,",
 				"          Department as string,",
-				"          Salary as string",
+				"          Salary as integer",
 				"     ),",
 				"     allowSchemaDrift: true,",
 				"     validateSchema: false,",
@@ -40,7 +58,32 @@
 				"     allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     ignoreNoFilesFound: false,",
-				"     documentForm: 'documentPerLine') ~> JSONSource"
+				"     documentForm: 'documentPerLine') ~> JSONSource",
+				"CSVSource select(mapColumn(",
+				"          EmployeeID,",
+				"          EmployeeName,",
+				"          Department,",
+				"          Salary",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> CSVSelect",
+				"JSONSource select(mapColumn(",
+				"          EmployeeID,",
+				"          EmployeeName,",
+				"          Department,",
+				"          Salary",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> JSONSelect",
+				"CSVSelect, JSONSelect union(byName: true)~> UnionEmployees",
+				"UnionEmployees sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     umask: 0022,",
+				"     preCommands: [],",
+				"     postCommands: [],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     partitionBy('hash', 1)) ~> CSVDestination"
 			]
 		}
 	}
